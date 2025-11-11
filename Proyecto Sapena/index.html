@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Familia Sapena - Historia Familiar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header y navegación */
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a6583);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: #e74c3c;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #e74c3c;
+        }
+        
+        /* Sección hero */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background-color: #fff;
+        }
+        
+        .hero-image {
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: #555;
+        }
+        
+        /* Sección historia */
+        .historia {
+            padding: 4rem 0;
+            background-color: #f0f4f8;
+        }
+        
+        .historia h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            font-size: 2rem;
+        }
+        
+        .historia-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        
+        .historia-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            transition: transform 0.3s;
+        }
+        
+        .historia-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .historia-card h3 {
+            color: #e74c3c;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 0.5rem;
+        }
+        
+        /* Sección árbol genealógico */
+        .arbol {
+            padding: 4rem 0;
+        }
+        
+        .arbol h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            font-size: 2rem;
+        }
+        
+        .tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .generation {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .generation::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            width: 2px;
+            height: 20px;
+            background-color: #ccc;
+            transform: translateX(-50%);
+        }
+        
+        .member {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 1.5rem;
+            position: relative;
+        }
+        
+        .member-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            width: 180px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .member-card h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .member-card p {
+            color: #666;
+            font-size: 0.85rem;
+        }
+        
+        .member-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            overflow: hidden;
+        }
+        
+        .member-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .connector {
+            position: absolute;
+            bottom: -20px;
+            width: 2px;
+            height: 20px;
+            background-color: #ccc;
+        }
+        
+        .children {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            position: relative;
+        }
+        
+        .children::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 80%;
+            height: 2px;
+            background-color: #ccc;
+            transform: translateX(-50%);
+        }
+        
+        /* Sección miembros */
+        .miembros {
+            padding: 4rem 0;
+            background-color: #f0f4f8;
+        }
+        
+        .miembros h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            font-size: 2rem;
+        }
+        
+        .miembros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .miembro-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .miembro-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .miembro-img {
+            height: 200px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+        }
+        
+        .miembro-info {
+            padding: 1.5rem;
+        }
+        
+        .miembro-info h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .miembro-info p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #c0392b;
+        }
+        
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .generation {
+                flex-wrap: wrap;
+            }
+            
+            .member {
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Familia <span>Sapena</span></div>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#historia">Historia</a></li>
+                    <li><a href="#arbol">Árbol Genealógico</a></li>
+                    <li><a href="#miembros">Miembros</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="container">
+            <img src="https://media-bcn1-1.cdn.whatsapp.net/v/t61.24694-24/56757865_461258771284092_344307900119777280_n.jpg?ccb=11-4&oh=01_Q5Aa3AFCxD8iKZOQwNglARbsYJqokClMiT3NUOrvtIlpvFBAOQ&oe=69201291&_nc_sid=5e03e0&_nc_cat=105" alt="Familia Sapena" class="hero-image">
+            <h1>Bienvenidos a la Historia de la Familia Sapena</h1>
+            <p>Descubre la fascinante historia de Francisco Sapena, reconocido fotógrafo, y su familia</p>
+        </div>
+    </section>
+
+    <section class="historia" id="historia">
+        <div class="container">
+            <h2>Nuestra Historia</h2>
+            <div class="historia-content">
+                <div class="historia-card">
+                    <h3>Francisco Sapena</h3>
+                    <p>Francisco Sapena fue un reconocido fotógrafo que dejó un importante legado artístico. A lo largo de su carrera, capturó momentos únicos que reflejaban la esencia de su tiempo, ganándose el reconocimiento tanto de la crítica como del público.</p>
+                </div>
+                <div class="historia-card">
+                    <h3>Josefa Sebastiá</h3>
+                    <p>Josefa Sebastiá, esposa de Francisco, fue el pilar fundamental de la familia. Juntos formaron un hogar lleno de amor y valores, criando a cinco hijos que continuarían el legado familiar en diferentes ámbitos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="arbol" id="arbol">
+        <div class="container">
+            <h2>Árbol Genealógico</h2>
+            <div class="tree">
+                <!-- Primera generación -->
+                <div class="generation">
+                    <div class="member">
+                        <div class="member-card">
+                            <div class="member-img">
+                                <i class="fas fa-user fa-2x"></i>
+                            </div>
+                            <h3>Francisco Sapena</h3>
+                            <p>Fotógrafo</p>
+                        </div>
+                        <div class="connector"></div>
+                    </div>
+                    
+                    <div class="member">
+                        <div class="member-card">
+                            <div class="member-img">
+                                <i class="fas fa-user fa-2x"></i>
+                            </div>
+                            <h3>Josefa Sebastiá</h3>
+                            <p>Matriarca</p>
+                        </div>
+                        <div class="connector"></div>
+                    </div>
+                </div>
+                
+                <!-- Segunda generación -->
+                <div class="generation">
+                    <div class="member">
+                        <div class="member-card">
+                            <div class="member-img">
+                                <i class="fas fa-user fa-2x"></i>
+                            </div>
+                            <h3>Francisco (Paco)</h3>
+                            <p>Sapena Sebastiá</p>
+                        </div>
+                        <div class="connector"></div>
+                    </div>
+                    
+                    <div class="member">
+                        <div class="member-card">
+                            <div class="member-img">
+                                <i class="fas fa-user fa-2x"></i>
+                            </div>
+                            <h3>Jose Luis (Pepe)</h3>
+                            <p>Sapena Sebastiá</p>
+                        </div>
+                        <div class="connector"></div>
+                    </div>
+                    
+                    <div class="member">
+                        <div class="member-card">
+                            <div class="member-img">
+                                <i class="fas fa-user fa-2x"></i>
+                            </div>
+                            <h3>Juan Jesús (Juan)</h3>
+                            <p>Sapena Sebastiá</p>
+                        </div>
+                        <div class="connector"></div>
+                    </div>
+                    
+                    <div class="member">
+                        <div class="member-card">
+                            <div class="member-img">
+                                <i class="fas fa-user fa-2x"></i>
+                            </div>
+                            <h3>Alejandro Javier (Alex)</h3>
+                            <p>Sapena Sebastiá</p>
+                        </div>
+                        <div class="connector"></div>
+                    </div>
+                    
+                    <div class="member">
+                        <div class="member-card">
+                            <div class="member-img">
+                                <i class="fas fa-user fa-2x"></i>
+                            </div>
+                            <h3>Yolanda María (Yolanda)</h3>
+                            <p>Sapena Sebastiá</p>
+                        </div>
+                        <div class="connector"></div>
+                    </div>
+                </div>
+                
+                <!-- Tercera generación -->
+                <div class="generation">
+                    <!-- Nietos de Francisco (Paco) -->
+                    <div class="children">
+                        <div class="member">
+                            <div class="member-card">
+                                <div class="member-img">
+                                    <i class="fas fa-user fa-2x"></i>
+                                </div>
+                                <h3>Héctor</h3>
+                                <p>Sapena</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Nietos de Jose Luis (Pepe) -->
+                    <div class="children">
+                        <div class="member">
+                            <div class="member-card">
+                                <div class="member-img">
+                                    <i class="fas fa-user fa-2x"></i>
+                                </div>
+                                <h3>Robin Gabriel</h3>
+                                <p>Sapena</p>
+                            </div>
+                        </div>
+                        
+                        <div class="member">
+                            <div class="member-card">
+                                <div class="member-img">
+                                    <i class="fas fa-user fa-2x"></i>
+                                </div>
+                                <h3>Dylan José</h3>
+                                <p>Sapena</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Nietos de Juan Jesús (Juan) -->
+                    <div class="children">
+                        <div class="member">
+                            <div class="member-card">
+                                <div class="member-img">
+                                    <i class="fas fa-user fa-2x"></i>
+                                </div>
+                                <h3>Claudia</h3>
+                                <p>Sapena</p>
+                            </div>
+                        </div>
+                        
+                        <div class="member">
+                            <div class="member-card">
+                                <div class="member-img">
+                                    <i class="fas fa-user fa-2x"></i>
+                                </div>
+                                <h3>Alejandro</h3>
+                                <p>Sapena</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Nietos de Alejandro Javier (Alex) -->
+                    <div class="children">
+                        <div class="member">
+                            <div class="member-card">
+                                <div class="member-img">
+                                    <i class="fas fa-user fa-2x"></i>
+                                </div>
+                                <h3>Guillermo</h3>
+                                <p>Sapena</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Nietos de Yolanda María (Yolanda) -->
+                    <div class="children">
+                        <div class="member">
+                            <div class="member-card">
+                                <div class="member-img">
+                                    <i class="fas fa-user fa-2x"></i>
+                                </div>
+                                <h3>Ferran</h3>
+                                <p>Pascó Sapena</p>
+                            </div>
+                        </div>
+                        
+                        <div class="member">
+                            <div class="member-card">
+                                <div class="member-img">
+                                    <i class="fas fa-user fa-2x"></i>
+                                </div>
+                                <h3>Carmen</h3>
+                                <p>Pascó Sapena</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="miembros" id="miembros">
+        <div class="container">
+            <h2>Miembros de la Familia</h2>
+            <div class="miembros-grid">
+                <div class="miembro-card">
+                    <div class="miembro-img">Imagen de Francisco (Paco)</div>
+                    <div class="miembro-info">
+                        <h3>Francisco (Paco) Sapena Sebastiá</h3>
+                        <p>Hijo mayor de Francisco y Josefa</p>
+                        <a href="#" class="btn">Ver más</a>
+                    </div>
+                </div>
+                <div class="miembro-card">
+                    <div class="miembro-img">Imagen de Jose Luis (Pepe)</div>
+                    <div class="miembro-info">
+                        <h3>Jose Luis (Pepe) Sapena Sebastiá</h3>
+                        <p>Segundo hijo de Francisco y Josefa</p>
+                        <a href="#" class="btn">Ver más</a>
+                    </div>
+                </div>
+                <div class="miembro-card">
+                    <div class="miembro-img">Imagen de Juan Jesús (Juan)</div>
+                    <div class="miembro-info">
+                        <h3>Juan Jesús (Juan) Sapena Sebastiá</h3>
+                        <p>Tercer hijo de Francisco y Josefa</p>
+                        <a href="#" class="btn">Ver más</a>
+                    </div>
+                </div>
+                <div class="miembro-card">
+                    <div class="miembro-img">Imagen de Alejandro Javier (Alex)</div>
+                    <div class="miembro-info">
+                        <h3>Alejandro Javier (Alex) Sapena Sebastiá</h3>
+                        <p>Nacido en 1971. Estrella del rock y taxista.</p>
+                        <a href="alejandro.html" class="btn">Ver más</a>
+                    </div>
+                </div>
+                <div class="miembro-card">
+                    <div class="miembro-img">Imagen de Yolanda María (Yolanda)</div>
+                    <div class="miembro-info">
+                        <h3>Yolanda María (Yolanda) Sapena Sebastiá</h3>
+                        <p>Hija menor de Francisco y Josefa</p>
+                        <a href="#" class="btn">Ver más</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Familia Sapena - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navegación suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

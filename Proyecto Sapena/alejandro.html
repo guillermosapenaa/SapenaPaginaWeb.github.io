@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alejandro Javier Sapena - Familia Sapena</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header y navegación */
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a6583);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: #e74c3c;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #e74c3c;
+        }
+        
+        /* Sección perfil */
+        .perfil {
+            padding: 4rem 0;
+            background-color: #fff;
+        }
+        
+        .perfil-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .perfil-img {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .perfil-img img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .perfil-info {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .perfil-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .perfil-info h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #e74c3c;
+        }
+        
+        .perfil-info p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #555;
+        }
+        
+        .datos-personales {
+            background-color: #f0f4f8;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+        
+        .datos-personales h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .datos-personales ul {
+            list-style: none;
+        }
+        
+        .datos-personales li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .datos-personales i {
+            margin-right: 0.5rem;
+            color: #e74c3c;
+        }
+        
+        /* Sección carrera musical */
+        .carrera {
+            padding: 4rem 0;
+            background-color: #f0f4f8;
+        }
+        
+        .carrera h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            font-size: 2rem;
+        }
+        
+        .carrera-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+        
+        .carrera-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            transition: transform 0.3s;
+        }
+        
+        .carrera-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .carrera-card h3 {
+            color: #e74c3c;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 0.5rem;
+        }
+        
+        /* Sección hijo */
+        .hijo {
+            padding: 4rem 0;
+            background-color: #fff;
+        }
+        
+        .hijo h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            font-size: 2rem;
+        }
+        
+        .hijo-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .hijo-info {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .hijo-img {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .hijo-img img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .hijo-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .hijo-info p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #555;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+            margin-top: 1rem;
+        }
+        
+        .btn:hover {
+            background: #c0392b;
+        }
+        
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .perfil-info h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Familia <span>Sapena</span></div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="index.html#historia">Historia</a></li>
+                    <li><a href="index.html#arbol">Árbol Genealógico</a></li>
+                    <li><a href="index.html#miembros">Miembros</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="perfil">
+        <div class="container">
+            <div class="perfil-content">
+                <div class="perfil-img">
+                    <img src="https://media-bcn1-1.cdn.whatsapp.net/v/t61.24694-24/579647583_2348557312314052_2313304191174064502_n.jpg?ccb=11-4&oh=01_Q5Aa3AGrLe5W0q-UIHZ79wHClVMO0lu6h6Olvju366vONEkbHA&oe=69201492&_nc_sid=5e03e0&_nc_cat=107" alt="Alejandro Javier Sapena">
+                </div>
+                <div class="perfil-info">
+                    <h1>Alejandro Javier Sapena Sebastiá</h1>
+                    <h2>Estrella del Rock y Taxista</h2>
+                    <p>Alejandro Javier, conocido como Alex, nació en 1971 y es una figura destacada en la escena musical española. Como estrella del rock, ha formado parte de diferentes grupos, siendo "Hombre Corcho" uno de los más reconocidos.</p>
+                    <p>Su pasión por la música comenzó a una edad temprana, y a lo largo de los años ha desarrollado un estilo único que combina el rock clásico con influencias modernas. Sus actuaciones en vivo son conocidas por su energía y carisma.</p>
+                    <p>Además de su carrera musical, Alex trabaja como taxista, una profesión que le permite mantenerse conectado con la gente y la ciudad que ama. Esta doble faceta profesional refleja su personalidad versátil y su capacidad para adaptarse a diferentes entornos.</p>
+                    
+                    <div class="datos-personales">
+                        <h3>Datos Personales</h3>
+                        <ul>
+                            <li><i class="fas fa-calendar-alt"></i> <strong>Fecha de nacimiento:</strong> 1971</li>
+                            <li><i class="fas fa-music"></i> <strong>Ocupación:</strong> Músico y Taxista</li>
+                            <li><i class="fas fa-users"></i> <strong>Grupos musicales:</strong> Hombre Corcho, entre otros</li>
+                            <li><i class="fas fa-home"></i> <strong>Familia:</strong> Hijo de Francisco Sapena y Josefa Sebastiá</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="carrera">
+        <div class="container">
+            <h2>Carrera Musical</h2>
+            <div class="carrera-content">
+                <div class="carrera-card">
+                    <h3>Hombre Corcho</h3>
+                    <p>Alejandro formó parte del grupo "Hombre Corcho", una banda de rock que se destacó por su energía en el escenario y su sonido característico que fusionaba el rock clásico con elementos contemporáneos.</p>
+                </div>
+                <div class="carrera-card">
+                    <h3>Otros Proyectos Musicales</h3>
+                    <p>A lo largo de su carrera, Alejandro ha participado en diversos proyectos musicales, colaborando con otros artistas y explorando diferentes estilos dentro del rock y la música en general.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hijo">
+        <div class="container">
+            <h2>Su Hijo</h2>
+            <div class="hijo-content">
+                <div class="hijo-info">
+                    <h3>Guillermo Sapena</h3>
+                    <p>Guillermo Sapena, nacido en 2006, es hijo de Alejandro Javier Sapena. Desde joven ha mostrado un talento excepcional para las artes marciales mixtas (MMA).</p>
+                    <p>Con un impresionante récord de 4-0-0, Guillermo se ha establecido como una promesa en el mundo de las MMA. Su dedicación, disciplina y habilidades técnicas le han permitido mantenerse invicto en sus primeros combates profesionales.</p>
+                    <p>Actualmente, continúa entrenando y compitiendo, con el objetivo de llegar a lo más alto en este deporte de alta competencia. Su determinación y espíritu competitivo son un reflejo de la fortaleza y pasión que caracterizan a la familia Sapena.</p>
+                    <a href="guillermo.html" class="btn">Ver perfil completo</a>
+                </div>
+                <div class="hijo-img">
+                    <img src="https://via.placeholder.com/300x400/e74c3c/ffffff?text=Guillermo+Sapena" alt="Guillermo Sapena">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Familia Sapena - Todos los derechos reservados</p>
+        </div>
+    </footer>
+</body>
+</html>
